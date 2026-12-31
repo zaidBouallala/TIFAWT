@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIFAWT — Artisanat marocain en gypse | Every gift has a story.</title>
+  <meta name="description" content="TIFAWT : pièces décoratives en gypse fabriquées à la main au Maroc, kits DIY créatifs avec tutoriel vidéo et diffuseurs parfumés sans flamme ni électricité." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F3EB',
+            sand: '#E5D2BC',
+            espresso: '#40291F',
+            cocoa: '#4A2C22',
+            earth: '#735F54',
+            terracotta: '#A65F48',
+            sage: '#74816A',
+            camel: '#B88952',
+            ivory: '#FFFDF8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F3EB;
+      color: #4A2C22;
+      font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, 'Noto Sans Arabic', serif;
+    }
+    .glass-nav {
+      background: rgba(248, 243, 235, 0.93);
+      backdrop-filter: blur(14px);
+    }
+    .card-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -16px rgba(64, 41, 31, 0.16);
+    }
+    .swatch-ring {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .swatch-ring.active {
+      box-shadow: 0 0 0 3px #F8F3EB, 0 0 0 5px #A65F48;
+      transform: scale(1.1);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F8F3EB; }
+    ::-webkit-scrollbar-thumb { background: #D4BEA4; border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-cocoa">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-espresso text-sand text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide">
+    <span data-i18n="top_banner">Livraison partout au Maroc · Paiement à la livraison (Cash on Delivery) · Coffret cadeau avec carte QR offert dès 350 MAD</span>
+  </div>
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-sand/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Logo (Preserved Exact Original Logo) -->
+        <a href="#accueil" class="flex items-center gap-3 shrink-0 group">
+          <img src="assets/img_1.png" alt="Logo TIFAWT" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+          <div class="leading-tight hidden sm:block">
+            <span class="font-editorial text-xl tracking-[0.2em] font-bold text-cocoa block">TIFAWT</span>
+            <span class="text-[10px] tracking-[0.14em] uppercase text-terracotta block">Every gift has a story.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-earth">
+          <a href="#boutique" data-i18n="nav_shop" class="hover:text-terracotta transition-colors">Boutique</a>
+          <a href="#collections" data-filter-jump="diy" data-i18n="nav_diy" class="hover:text-terracotta transition-colors">Kit DIY</a>
+          <a href="#olfactif" data-i18n="nav_scent" class="hover:text-terracotta transition-colors">Parfums &amp; Diffuseurs</a>
+          <a href="#personnalisation" data-i18n="nav_custom" class="hover:text-terracotta transition-colors">Personnalisation</a>
+          <a href="#notre-histoire" data-i18n="nav_story" class="hover:text-terracotta transition-colors">Notre Histoire</a>
+          <a href="#contact" data-i18n="nav_contact" class="hover:text-terracotta transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Search, Language Switcher (FR/EN/AR), Shopping Bag -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button id="searchToggleBtn" type="button" class="p-2.5 rounded-full border border-sand bg-ivory text-cocoa hover:border-terracotta hover:text-terracotta transition-colors" aria-label="Rechercher">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+
+          <!-- FR / EN / AR Switcher -->
+          <div class="inline-flex items-center rounded-full border border-sand bg-ivory p-0.5 text-[11px] font-semibold">
+            <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-full bg-espresso text-ivory transition-colors">FR</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-earth hover:text-cocoa transition-colors">EN</button>
+            <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1 rounded-full text-earth hover:text-cocoa transition-colors">AR</button>
+          </div>
+
+          <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso text-ivory text-xs sm:text-sm font-medium hover:bg-terracotta transition-colors shadow-sm">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden md:inline" data-i18n="nav_bag">Panier</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-camel text-ivory text-xs font-semibold">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" class="xl:hidden p-2 rounded-xl border border-sand text-cocoa hover:bg-sand/40" aria-label="Ouvrir le menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarPanel" class="hidden pb-4 pt-1">
+        <div class="relative max-w-xl mx-auto">
+          <i data-lucide="search" class="w-4 h-4 text-earth absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="search" placeholder="Rechercher un vase, kit DIY, diffuseur, coffret..." class="w-full pl-11 pr-10 py-2.5 rounded-full border border-sand bg-ivory text-sm text-cocoa focus:outline-none focus:border-terracotta" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-earth hover:text-terracotta px-2 py-0.5">✕</button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden xl:hidden pb-5 pt-2 border-t border-sand/60">
+        <div class="flex flex-col gap-3 text-sm font-medium text-cocoa">
+          <a href="#boutique" class="mobile-nav-link py-1.5 hover:text-terracotta" data-i18n="nav_shop">Boutique</a>
+          <a href="#collections" data-filter-jump="diy" class="mobile-nav-link py-1.5 hover:text-terracotta" data-i18n="nav_diy">Kit DIY</a>
+          <a href="#olfactif" class="mobile-nav-link py-1.5 hover:text-terracotta" data-i18n="nav_scent">Parfums &amp; Diffuseurs</a>
+          <a href="#personnalisation" class="mobile-nav-link py-1.5 hover:text-terracotta" data-i18n="nav_custom">Personnalisation</a>
+          <a href="#notre-histoire" class="mobile-nav-link py-1.5 hover:text-terracotta" data-i18n="nav_story">Notre Histoire</a>
+          <a href="#contact" class="mobile-nav-link py-1.5 hover:text-terracotta" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section (Split Editorial) -->
+  <section id="accueil" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand/60 text-terracotta text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span data-i18n="hero_kicker">Artisanat marocain en gypse · Fait main</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] font-bold text-cocoa" data-i18n="hero_title">
+            L’artisanat marocain, à personnaliser et à offrir.
+          </h1>
+
+          <p class="text-base sm:text-lg text-earth leading-relaxed max-w-xl" data-i18n="hero_desc">
+            Des pièces décoratives en gypse fabriquées à la main, des kits DIY créatifs et des diffuseurs parfumés sans flamme ni électricité.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#boutique" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-terracotta text-ivory text-sm font-semibold hover:bg-espresso transition-colors shadow-sm">
+              <span data-i18n="hero_cta1">Découvrir la boutique</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#personnalisation" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-cocoa/30 bg-ivory text-cocoa text-sm font-semibold hover:border-terracotta hover:text-terracotta transition-colors">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span data-i18n="hero_cta2">Personnaliser mon cadeau</span>
+            </a>
+          </div>
+
+          <!-- 4 Editorial Pillars -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-sand">
+            <div>
+              <p class="font-editorial text-lg font-bold text-terracotta">01</p>
+              <p class="text-xs font-semibold text-cocoa" data-i18n="p1">Artisanat marocain</p>
+            </div>
+            <div>
+              <p class="font-editorial text-lg font-bold text-sage">02</p>
+              <p class="text-xs font-semibold text-cocoa" data-i18n="p2">Sur-mesure &amp; QR</p>
+            </div>
+            <div>
+              <p class="font-editorial text-lg font-bold text-terracotta">03</p>
+              <p class="text-xs font-semibold text-cocoa" data-i18n="p3">Kit DIY créatif</p>
+            </div>
+            <div>
+              <p class="font-editorial text-lg font-bold text-sage">04</p>
+              <p class="text-xs font-semibold text-cocoa" data-i18n="p4">Sans flamme</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Composition -->
+        <div class="lg:col-span-6 relative">
+          <div class="grid grid-cols-12 gap-4 items-end">
+            <div class="col-span-7">
+              <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-ivory">
+                <img src="assets/img_2.jpeg" alt="Kit DIY TIFAWT en gypse" class="w-full h-[360px] sm:h-[430px] object-cover" />
+              </div>
+            </div>
+            <div class="col-span-5 space-y-4">
+              <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-ivory">
+                <img src="assets/img_3.jpeg" alt="Vases décoratifs en gypse TIFAWT" class="w-full h-44 sm:h-52 object-cover" />
+              </div>
+              <div class="rounded-2xl bg-espresso text-ivory p-5 shadow-lg">
+                <p class="text-[11px] uppercase tracking-widest text-sand mb-1">Signature TIFAWT</p>
+                <p class="font-editorial text-lg leading-snug">« Every gift has a story. »</p>
+                <p class="text-xs text-sand/85 mt-2" data-i18n="hero_card_sub">Coffret soigné, ruban satiné et carte souvenir avec QR code.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Nos Collections (5 Category Cards) & Boutique -->
+  <section id="collections" class="py-16 lg:py-20 bg-ivory/70 border-y border-sand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Collections Overview Cards -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="coll_kicker">Nos collections</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-cocoa" data-i18n="coll_title">Cinq univers façonnés à la main</h2>
+        <p class="text-sm text-earth mt-2" data-i18n="coll_sub">Explorez nos créations en gypse naturel : pièces sculpturales, cadeaux gravés, kits créatifs et parfums d’intérieur.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-16">
+        <button type="button" data-cat-card="vases" class="cat-card group text-left rounded-2xl overflow-hidden bg-cream border border-sand hover:border-terracotta transition-all card-lift">
+          <div class="h-36 overflow-hidden">
+            <img src="assets/img_3.jpeg" alt="Vases décoratifs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-editorial text-sm font-bold text-cocoa" data-i18n="cat_vases">Vases décoratifs</h3>
+            <p class="text-[11px] text-earth mt-0.5" data-i18n="cat_vases_sub">Lignes organiques &amp; travertin</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="plateaux" class="cat-card group text-left rounded-2xl overflow-hidden bg-cream border border-sand hover:border-terracotta transition-all card-lift">
+          <div class="h-36 overflow-hidden">
+            <img src="assets/img_7.jpeg" alt="Plateaux & porte-bougies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-editorial text-sm font-bold text-cocoa" data-i18n="cat_trays">Plateaux &amp; porte-bougies</h3>
+            <p class="text-[11px] text-earth mt-0.5" data-i18n="cat_trays_sub">Chaleur &amp; arts de la table</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="perso" class="cat-card group text-left rounded-2xl overflow-hidden bg-cream border border-sand hover:border-terracotta transition-all card-lift">
+          <div class="h-36 overflow-hidden">
+            <img src="assets/img_8.jpeg" alt="Objets personnalisés" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-editorial text-sm font-bold text-cocoa" data-i18n="cat_custom">Objets personnalisés</h3>
+            <p class="text-[11px] text-earth mt-0.5" data-i18n="cat_custom_sub">Prénom, motif &amp; carte QR</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="diy" class="cat-card group text-left rounded-2xl overflow-hidden bg-cream border border-sand hover:border-terracotta transition-all card-lift">
+          <div class="h-36 overflow-hidden">
+            <img src="assets/img_2.jpeg" alt="Kit DIY TIFAWT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-editorial text-sm font-bold text-cocoa" data-i18n="cat_diy">Kit DIY</h3>
+            <p class="text-[11px] text-earth mt-0.5" data-i18n="cat_diy_sub">3 peintures, pinceau &amp; tuto QR</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="parfum" class="cat-card group col-span-2 md:col-span-1 text-left rounded-2xl overflow-hidden bg-cream border border-sand hover:border-terracotta transition-all card-lift">
+          <div class="h-36 overflow-hidden">
+            <img src="assets/img_5.jpeg" alt="Diffuseurs & Sprays" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-editorial text-sm font-bold text-cocoa" data-i18n="cat_scent">Diffuseurs &amp; Sprays</h3>
+            <p class="text-[11px] text-earth mt-0.5" data-i18n="cat_scent_sub">Sans flamme · Maison &amp; auto</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Boutique Product Grid -->
+      <div id="boutique" class="scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="shop_kicker">La Boutique</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-cocoa" data-i18n="shop_title">Pièces disponibles à la commande</h2>
+          </div>
+
+          <div id="categoryFilters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-ivory transition-colors" data-i18n="filter_all">Tout voir</button>
+            <button data-filter="vases" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-sand text-cocoa hover:border-terracotta transition-colors" data-i18n="filter_vases">Vases</button>
+            <button data-filter="plateaux" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-sand text-cocoa hover:border-terracotta transition-colors" data-i18n="filter_trays">Plateaux &amp; Bougies</button>
+            <button data-filter="perso" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-sand text-cocoa hover:border-terracotta transition-colors" data-i18n="filter_custom">Personnalisés</button>
+            <button data-filter="diy" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-sand text-cocoa hover:border-terracotta transition-colors" data-i18n="filter_diy">Kit DIY</button>
+            <button data-filter="parfum" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-sand text-cocoa hover:border-terracotta transition-colors" data-i18n="filter_scent">Diffuseurs &amp; Sprays</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <p id="emptySearchMsg" class="hidden text-center text-sm text-earth py-12">Aucune création ne correspond à votre recherche.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive "Personnalisez votre création" Builder Section -->
+  <section id="personnalisation" class="py-16 lg:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="custom_kicker">Atelier sur mesure</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-cocoa" data-i18n="custom_title">Personnalisez votre création</h2>
+        <p class="text-sm text-earth mt-3" data-i18n="custom_sub">
+          Composez un objet unique en gypse en 4 étapes : type de pièce, inscription, palette &amp; motif botanique, et souvenir vidéo/texte via QR code.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Live Preview Card -->
+        <div class="lg:col-span-5 bg-ivory rounded-3xl border border-sand p-6 sm:p-8 shadow-sm lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-earth" data-i18n="preview_label">Aperçu en direct</span>
+            <span id="previewBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-sand/70 text-cocoa">Vase décoratif</span>
+          </div>
+
+          <div id="previewStage" class="relative rounded-2xl p-6 flex flex-col items-center justify-center min-h-[290px] border border-sand/80 transition-colors duration-300" style="background-color: #F8F3EB;">
+            <div id="previewPiece" class="w-48 h-56 rounded-[46%_46%_38%_38%/55%_55%_45%_45%] shadow-lg flex flex-col items-center justify-center p-5 text-center border border-black/5 transition-all duration-300" style="background-color: #E5D2BC;">
+              <img src="assets/img_1.png" alt="Marque TIFAWT" class="w-9 h-9 object-contain opacity-75 mb-2" />
+              <p id="previewInscription" class="font-editorial italic text-2xl text-cocoa break-words max-w-full leading-tight">Salma</p>
+              <span id="previewMotifTag" class="mt-2 text-[10px] uppercase tracking-widest text-terracotta">Rameau botanique</span>
+            </div>
+
+            <!-- QR Card Preview -->
+            <div id="previewQrCard" class="mt-5 w-full max-w-xs rounded-xl bg-ivory/95 border border-sand p-3.5 flex items-center gap-3 shadow-xs">
+              <div class="w-11 h-11 rounded-lg bg-espresso text-ivory flex items-center justify-center shrink-0">
+                <i data-lucide="qr-code" class="w-6 h-6"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider font-semibold text-terracotta" data-i18n="qr_card_tag">Carte Souvenir QR Code</p>
+                <p id="previewQrText" class="text-xs text-cocoa truncate">« You make life more beautiful »</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-earth">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full bg-cream border border-sand"><span data-i18n="lbl_finish">Finition</span> : <strong id="summaryColor" class="text-cocoa">Sable Doux</strong></span>
+              <span class="px-3 py-1.5 rounded-full bg-cream border border-sand"><span data-i18n="lbl_motif">Motif</span> : <strong id="summaryMotif" class="text-cocoa">Rameau botanique</strong></span>
+            </div>
+            <span class="font-editorial text-lg font-bold text-espresso"><span id="customLivePrice">220</span> MAD</span>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Configurator -->
+        <div class="lg:col-span-7 bg-ivory rounded-3xl border border-sand p-6 sm:p-8 space-y-7 shadow-sm">
+          <!-- Step 1 -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-terracotta mb-3" data-i18n="step1">1. Choisissez le type de produit</label>
+            <div id="pieceSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" data-piece="Vase décoratif" data-price="220" class="piece-btn active px-3 py-3 rounded-xl border border-terracotta bg-terracotta/10 text-xs font-semibold text-cocoa text-center">Vase décoratif<br><span class="text-[11px] font-normal text-earth">220 MAD</span></button>
+              <button type="button" data-piece="Plateau & bougie" data-price="190" class="piece-btn px-3 py-3 rounded-xl border border-sand bg-cream text-xs font-semibold text-cocoa text-center hover:border-terracotta">Plateau &amp; bougie<br><span class="text-[11px] font-normal text-earth">190 MAD</span></button>
+              <button type="button" data-piece="Kit DIY créatif" data-price="240" class="piece-btn px-3 py-3 rounded-xl border border-sand bg-cream text-xs font-semibold text-cocoa text-center hover:border-terracotta">Kit DIY créatif<br><span class="text-[11px] font-normal text-earth">240 MAD</span></button>
+              <button type="button" data-piece="Diffuseur en gypse" data-price="150" class="piece-btn px-3 py-3 rounded-xl border border-sand bg-cream text-xs font-semibold text-cocoa text-center hover:border-terracotta">Diffuseur gypse<br><span class="text-[11px] font-normal text-earth">150 MAD</span></button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div>
+            <label for="customNameInput" class="block text-xs font-semibold uppercase tracking-wider text-terracotta mb-2" data-i18n="step2">2. Prénom ou inscription calligraphiée</label>
+            <input id="customNameInput" type="text" maxlength="24" value="Salma" placeholder="Ex : Salma, Amina, Amour..." class="w-full px-4 py-3 rounded-xl border border-sand bg-cream text-sm text-cocoa focus:outline-none focus:border-terracotta" />
+          </div>
+
+          <!-- Step 3: Color Palette & Motif -->
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-terracotta mb-3" data-i18n="step3_color">3a. Palette de couleur</label>
+              <div id="colorSwatches" class="flex flex-wrap items-center gap-3.5">
+                <button type="button" data-color="#F8F3EB" data-name="Crème Naturel" data-text="#4A2C22" class="swatch-ring w-9 h-9 rounded-full border border-sand" style="background:#F8F3EB" title="Crème Naturel"></button>
+                <button type="button" data-color="#E5D2BC" data-name="Sable Doux" data-text="#4A2C22" class="swatch-ring active w-9 h-9 rounded-full border border-cocoa/20" style="background:#E5D2BC" title="Sable Doux"></button>
+                <button type="button" data-color="#A65F48" data-name="Terracotta" data-text="#FFFDF8" class="swatch-ring w-9 h-9 rounded-full border border-cocoa/20" style="background:#A65F48" title="Terracotta"></button>
+                <button type="button" data-color="#74816A" data-name="Vert Sauge" data-text="#FFFDF8" class="swatch-ring w-9 h-9 rounded-full border border-cocoa/20" style="background:#74816A" title="Vert Sauge"></button>
+                <button type="button" data-color="#B88952" data-name="Or Camel" data-text="#FFFDF8" class="swatch-ring w-9 h-9 rounded-full border border-cocoa/20" style="background:#B88952" title="Or Camel"></button>
+              </div>
+            </div>
+
+            <div>
+              <label for="motifSelect" class="block text-xs font-semibold uppercase tracking-wider text-terracotta mb-2" data-i18n="step3_motif">3b. Motif botanique</label>
+              <select id="motifSelect" class="w-full px-4 py-3 rounded-xl border border-sand bg-cream text-sm text-cocoa focus:outline-none focus:border-terracotta">
+                <option value="Rameau botanique">Rameau botanique</option>
+                <option value="Fleur de lotus">Fleur de lotus TIFAWT</option>
+                <option value="Arcades marocaines">Arcades marocaines</option>
+                <option value="Minimaliste sans motif">Minimaliste sans motif</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 4: QR Code Memory -->
+          <div class="p-4 rounded-2xl bg-cream border border-sand space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="qrToggle" class="text-xs font-semibold uppercase tracking-wider text-terracotta flex items-center gap-2 cursor-pointer">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span data-i18n="step4">4. Carte souvenir QR Code (vidéo ou message) · +20 MAD</span>
+              </label>
+              <input id="qrToggle" type="checkbox" checked class="w-4 h-4 accent-[#A65F48] cursor-pointer" />
+            </div>
+            <input id="qrMessageInput" type="text" maxlength="90" value="You make life more beautiful" placeholder="Votre message ou lien souvenir..." class="w-full px-4 py-2.5 rounded-xl border border-sand bg-ivory text-sm text-cocoa focus:outline-none focus:border-terracotta" />
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs text-earth">
+              <i data-lucide="gift" class="w-3.5 h-3.5 inline mr-1 text-terracotta"></i>
+              <span data-i18n="custom_box_note">Livré dans son coffret ruban satiné avec vernis protecteur.</span>
+            </p>
+            <button id="addCustomToCartBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-ivory text-sm font-semibold hover:bg-terracotta transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span data-i18n="custom_add_btn">Ajouter ma création au panier</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. L'Expérience Olfactive (Diffuser & Room Spray Showcase) -->
+  <section id="olfactif" class="py-16 lg:py-24 bg-espresso text-ivory scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: 3-Step Visual Guide + Formats -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-camel mb-2" data-i18n="scent_kicker">L’expérience olfactive</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight" data-i18n="scent_title">
+              Sans électricité ni flamme, réutilisable.
+            </h2>
+            <p class="text-sm sm:text-base text-sand/85 mt-3 max-w-xl leading-relaxed" data-i18n="scent_sub">
+              Le gypse poreux absorbe naturellement votre huile parfumée et la libère en douceur pendant des semaines.
+            </p>
+          </div>
+
+          <!-- 3-Step Ritual -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <span class="inline-flex w-8 h-8 rounded-full bg-terracotta text-ivory items-center justify-center text-xs font-bold mb-3">1</span>
+              <h3 class="font-editorial text-lg font-semibold mb-1" data-i18n="ritual1_t">Verser</h3>
+              <p class="text-xs text-sand/80 leading-relaxed" data-i18n="ritual1_d">Déposez quelques gouttes d’huile parfumée sur la surface en gypse.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <span class="inline-flex w-8 h-8 rounded-full bg-camel text-ivory items-center justify-center text-xs font-bold mb-3">2</span>
+              <h3 class="font-editorial text-lg font-semibold mb-1" data-i18n="ritual2_t">Absorber</h3>
+              <p class="text-xs text-sand/80 leading-relaxed" data-i18n="ritual2_d">Le gypse poreux capte et retient la fragrance au cœur de la matière.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <span class="inline-flex w-8 h-8 rounded-full bg-sage text-ivory items-center justify-center text-xs font-bold mb-3">3</span>
+              <h3 class="font-editorial text-lg font-semibold mb-1" data-i18n="ritual3_t">Diffuser</h3>
+              <p class="text-xs text-sand/80 leading-relaxed" data-i18n="ritual3_d">Une diffusion progressive, douce et réutilisable à l’infini.</p>
+            </div>
+          </div>
+
+          <!-- Format Tabs: Maison, Voiture, Armoire -->
+          <div>
+            <div class="flex flex-wrap gap-2 mb-4" id="formatTabs">
+              <button type="button" data-format="maison" class="format-tab active px-4 py-2 rounded-full text-xs font-semibold bg-sand text-espresso" data-i18n="fmt_home_tab">Maison</button>
+              <button type="button" data-format="voiture" class="format-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-sand hover:bg-white/20" data-i18n="fmt_car_tab">Voiture</button>
+              <button type="button" data-format="armoire" class="format-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-sand hover:bg-white/20" data-i18n="fmt_closet_tab">Armoire</button>
+            </div>
+
+            <div id="formatCard" class="rounded-2xl bg-ivory text-cocoa p-5 flex flex-col sm:flex-row items-center gap-5 shadow-xl">
+              <img id="formatImage" src="assets/img_4.jpeg" alt="Diffuseur TIFAWT" class="w-full sm:w-32 h-32 rounded-xl object-cover shrink-0" />
+              <div class="flex-1 text-center sm:text-left">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-terracotta" data-i18n="fmt_badge">Diffuseur en gypse</span>
+                <h3 id="formatTitle" class="font-editorial text-xl font-bold text-cocoa">Format Maison</h3>
+                <p id="formatDesc" class="text-sm text-earth mt-0.5">Salon, chambre, bureau — objet sculptural posé sur table ou étagère.</p>
+                <p class="font-editorial text-base font-bold text-terracotta mt-1.5"><span id="formatPrice">150</span> MAD</p>
+              </div>
+              <button id="addFormatToCartBtn" type="button" class="shrink-0 px-5 py-2.5 rounded-full bg-espresso text-ivory text-xs font-semibold hover:bg-terracotta transition-colors">
+                + <span data-i18n="btn_add_short">Ajouter</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Spray d'ambiance pairing callout -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-cream text-cocoa p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold" data-i18n="spray_badge">Diffusion immédiate</span>
+              <span class="text-xs font-semibold text-sage" data-i18n="spray_tag">Duo complémentaire</span>
+            </div>
+            <div class="rounded-2xl overflow-hidden h-64 border border-sand">
+              <img src="assets/img_5.jpeg" alt="Spray d'ambiance et diffuseur en gypse" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-editorial text-2xl font-bold text-cocoa" data-i18n="spray_title">Spray d’ambiance artisanal</h3>
+                <span class="font-editorial text-lg font-bold text-terracotta">130 MAD</span>
+              </div>
+              <p class="text-sm text-earth mt-1.5 leading-relaxed" data-i18n="spray_desc">
+                Pour une diffusion immédiate en un geste, à associer à votre diffuseur en gypse pour prolonger le sillage dans toute la pièce.
+              </p>
+            </div>
+            <button type="button" id="addSprayBtn" class="w-full py-3 rounded-full bg-terracotta text-ivory text-sm font-semibold hover:bg-espresso transition-colors" data-i18n="spray_btn">
+              Ajouter le spray au panier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Savoir-Faire & Qualité (Behind the Craft) -->
+  <section id="notre-histoire" class="py-16 lg:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <img src="assets/img_6.jpeg" alt="Atelier artisanal TIFAWT" class="rounded-3xl h-64 w-full object-cover shadow-md border-4 border-ivory" />
+          <img src="assets/img_7.jpeg" alt="Finitions manuelles en gypse" class="rounded-3xl h-64 w-full object-cover shadow-md border-4 border-ivory mt-8" />
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="craft_kicker">Savoir-faire &amp; Qualité</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-cocoa" data-i18n="craft_title">Chaque pièce naît dans notre atelier marocain</h2>
+            <p class="text-sm text-earth mt-2 max-w-2xl" data-i18n="craft_sub">
+              Un processus rigoureux en 5 étapes pour garantir une texture minérale douce, des lignes nettes et une durabilité exemplaire.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-5 gap-3">
+            <div class="rounded-2xl bg-ivory border border-sand p-4">
+              <span class="text-xs font-bold text-terracotta">01</span>
+              <h3 class="font-editorial font-bold text-cocoa text-sm mt-1" data-i18n="c1_t">Moulage</h3>
+              <p class="text-[11px] text-earth mt-1" data-i18n="c1_d">Préparation du gypse et coulage manuel.</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-sand p-4">
+              <span class="text-xs font-bold text-terracotta">02</span>
+              <h3 class="font-editorial font-bold text-cocoa text-sm mt-1" data-i18n="c2_t">Séchage</h3>
+              <p class="text-[11px] text-earth mt-1" data-i18n="c2_d">Repos naturel à l’air libre.</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-sand p-4">
+              <span class="text-xs font-bold text-terracotta">03</span>
+              <h3 class="font-editorial font-bold text-cocoa text-sm mt-1" data-i18n="c3_t">Ponçage</h3>
+              <p class="text-[11px] text-earth mt-1" data-i18n="c3_d">Lissage délicat des arêtes.</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-sand p-4">
+              <span class="text-xs font-bold text-terracotta">04</span>
+              <h3 class="font-editorial font-bold text-cocoa text-sm mt-1" data-i18n="c4_t">Peinture</h3>
+              <p class="text-[11px] text-earth mt-1" data-i18n="c4_d">Pigments appliqués à la main.</p>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-sand p-4">
+              <span class="text-xs font-bold text-sage">05</span>
+              <h3 class="font-editorial font-bold text-cocoa text-sm mt-1" data-i18n="c5_t">Vernis &amp; QC</h3>
+              <p class="text-[11px] text-earth mt-1" data-i18n="c5_d">Vernis protecteur &amp; contrôle qualité.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. L'Art du Coffret (Packaging & Unboxing) -->
+  <section class="py-16 lg:py-20 bg-ivory/75 border-y border-sand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-sand/35 border border-sand p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-ivory">
+            <img src="assets/img_8.jpeg" alt="Coffret cadeau TIFAWT avec ruban satiné" class="w-full h-80 object-cover" />
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta" data-i18n="box_kicker">L’Art du Coffret</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-cocoa" data-i18n="box_title">Un écrin pensé pour l’émotion du déballage</h2>
+          <p class="text-sm sm:text-base text-earth leading-relaxed" data-i18n="box_sub">
+            Parce qu’un cadeau commence dès le premier regard, chaque création TIFAWT est préparée avec le plus grand soin :
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 bg-ivory/90 rounded-2xl p-4 border border-sand">
+              <i data-lucide="ribbon" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="font-semibold text-sm text-cocoa" data-i18n="box_f1_t">Ruban satiné &amp; papier de soie</h3>
+                <p class="text-xs text-earth mt-0.5" data-i18n="box_f1_d">Présentation raffinée prête à offrir sans emballage supplémentaire.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-ivory/90 rounded-2xl p-4 border border-sand">
+              <i data-lucide="shield-check" class="w-5 h-5 text-sage shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="font-semibold text-sm text-cocoa" data-i18n="box_f2_t">Protection anti-choc</h3>
+                <p class="text-xs text-earth mt-0.5" data-i18n="box_f2_d">Calage sur mesure pour une livraison sereine partout au Maroc.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-ivory/90 rounded-2xl p-4 border border-sand">
+              <i data-lucide="pen-tool" class="w-5 h-5 text-camel shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="font-semibold text-sm text-cocoa" data-i18n="box_f3_t">Carte personnalisée</h3>
+                <p class="text-xs text-earth mt-0.5" data-i18n="box_f3_d">Votre mot doux imprimé sur papier texturé crème.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-ivory/90 rounded-2xl p-4 border border-sand">
+              <i data-lucide="qr-code" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+              <div>
+                <h3 class="font-semibold text-sm text-cocoa" data-i18n="box_f4_t">Expérience souvenir QR</h3>
+                <p class="text-xs text-earth mt-0.5" data-i18n="box_f4_d">Scannez pour revivre un message vocal, photo ou vidéo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Avis Clients & Galerie Instagram (@tifawt) -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <!-- Testimonials -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="rev_kicker">Avis clients</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-cocoa" data-i18n="rev_title">Ils ont offert une histoire TIFAWT</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="rounded-3xl bg-ivory border border-sand p-6 space-y-4 card-lift">
+            <div class="flex text-camel gap-1">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-earth leading-relaxed italic">« Le Kit DIY personnalisé était le cadeau parfait pour l’anniversaire de ma sœur. Le tutoriel QR code est super clair et le rendu dans son salon est magnifique. »</p>
+            <div class="pt-2 border-t border-sand/60 flex items-center justify-between text-xs">
+              <strong class="text-cocoa">Kenza B.</strong>
+              <span class="text-earth">Casablanca</span>
+            </div>
+          </article>
+
+          <article class="rounded-3xl bg-ivory border border-sand p-6 space-y-4 card-lift">
+            <div class="flex text-camel gap-1">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-earth leading-relaxed italic">« J’adore le diffuseur format voiture et la tablette d’armoire. Aucun fil, aucune flamme, et l’odeur tient vraiment longtemps. Livraison rapide à Marrakech. »</p>
+            <div class="pt-2 border-t border-sand/60 flex items-center justify-between text-xs">
+              <strong class="text-cocoa">Youssef E.</strong>
+              <span class="text-earth">Marrakech</span>
+            </div>
+          </article>
+
+          <article class="rounded-3xl bg-ivory border border-sand p-6 space-y-4 card-lift">
+            <div class="flex text-camel gap-1">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-earth leading-relaxed italic">« L’ouverture du coffret avec le ruban satiné et la petite carte QR m’a émue aux larmes. Un vrai travail artisanal marocain plein de finesse. »</p>
+            <div class="pt-2 border-t border-sand/60 flex items-center justify-between text-xs">
+              <strong class="text-cocoa">Salma R.</strong>
+              <span class="text-earth">Rabat</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Instagram Gallery @tifawt -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-1">@tifawt</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-cocoa" data-i18n="ig_title">Moments DIY, coffrets &amp; intérieurs</h2>
+          </div>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-terracotta hover:text-espresso transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span data-i18n="ig_follow">Suivre @tifawt sur Instagram</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div class="group relative rounded-2xl overflow-hidden aspect-square border border-sand">
+            <img src="assets/img_2.jpeg" alt="Moment DIY TIFAWT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-espresso/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-[11px] text-ivory">Atelier DIY</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden aspect-square border border-sand">
+            <img src="assets/img_8.jpeg" alt="Unboxing coffret TIFAWT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-espresso/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-[11px] text-ivory">Coffret satiné</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden aspect-square border border-sand">
+            <img src="assets/img_3.jpeg" alt="Vases en gypse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-espresso/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-[11px] text-ivory">Décoration salon</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden aspect-square border border-sand">
+            <img src="assets/img_7.jpeg" alt="Plateaux et bougies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-espresso/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-[11px] text-ivory">Ambiance douce</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden aspect-square border border-sand">
+            <img src="assets/img_4.jpeg" alt="Diffuseur maison" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-espresso/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-[11px] text-ivory">Rituel olfactif</div>
+          </div>
+          <div class="group relative rounded-2xl overflow-hidden aspect-square border border-sand">
+            <img src="assets/img_6.jpeg" alt="Fait main au Maroc" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-espresso/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 text-[11px] text-ivory">Savoir-faire</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer (Deep Espresso #40291F) with FAQ, Care Instructions, Newsletter & Contact -->
+  <footer id="contact" class="bg-espresso text-ivory pt-16 pb-10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Care & Delivery FAQ inside Footer Top -->
+      <div class="pb-12 mb-12 border-b border-white/10 grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-camel" data-i18n="faq_kicker">Conseils &amp; Livraison</p>
+          <h3 class="font-editorial text-2xl font-bold" data-i18n="faq_title">Entretien du gypse &amp; FAQ</h3>
+          <p class="text-xs text-sand/80 leading-relaxed" data-i18n="faq_sub">Tout savoir pour préserver vos pièces artisanales, bougies et huiles parfumées.</p>
+        </div>
+        <div class="lg:col-span-8 space-y-2.5" id="faqAccordion">
+          <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-medium text-ivory">
+              <span data-i18n="faq1_q">Comment entretenir une pièce décorative en gypse ?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-camel transition-transform"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs text-sand/85 leading-relaxed" data-i18n="faq1_a">
+              Nettoyez délicatement avec un chiffon sec ou légèrement humide. Évitez l’immersion dans l’eau et les produits abrasifs afin de préserver le vernis protecteur.
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-medium text-ivory">
+              <span data-i18n="faq2_q">Comment recharger le diffuseur en gypse avec les huiles parfumées ?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-camel transition-transform"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs text-sand/85 leading-relaxed" data-i18n="faq2_a">
+              Versez 4 à 6 gouttes d’huile parfumée sur la zone non vernie. Laissez absorber quelques minutes : le gypse diffuse sans flamme ni électricité pendant 2 à 3 semaines.
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-medium text-ivory">
+              <span data-i18n="faq3_q">Quels sont les délais et modes de livraison au Maroc ?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-camel transition-transform"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs text-sand/85 leading-relaxed" data-i18n="faq3_a">
+              Expédition sous 48h à 72h partout au Maroc (Casablanca, Rabat, Marrakech, Tanger, Agadir, Fès…). Paiement à la livraison (Cash on Delivery) disponible.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Footer Columns -->
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand (Exact Light Sand-Gold Logo Preserved) -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img src="assets/img_9.png" alt="Logo TIFAWT" class="h-12 w-auto object-contain" />
+            <div>
+              <p class="font-editorial text-xl tracking-[0.2em] font-bold">TIFAWT</p>
+              <p class="text-xs text-sand/85">Every gift has a story.</p>
+            </div>
+          </div>
+          <p class="text-xs text-sand/75 leading-relaxed max-w-xs" data-i18n="footer_desc">
+            Maison marocaine d’objets décoratifs en gypse faits main, kits DIY créatifs et parfums d’intérieur sans flamme.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-ivory text-xs font-semibold hover:opacity-90 transition-opacity">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 text-sand text-xs font-semibold hover:bg-white/20 transition-colors">
+              <i data-lucide="instagram" class="w-3.5 h-3.5"></i> @tifawt
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-4 grid grid-cols-2 gap-6 text-xs">
+          <div class="space-y-2.5">
+            <p class="font-semibold uppercase tracking-wider text-camel" data-i18n="footer_nav">Navigation</p>
+            <ul class="space-y-2 text-sand/85">
+              <li><a href="#boutique" class="hover:text-ivory transition-colors" data-i18n="nav_shop">Boutique</a></li>
+              <li><a href="#collections" class="hover:text-ivory transition-colors" data-i18n="nav_diy">Kit DIY</a></li>
+              <li><a href="#olfactif" class="hover:text-ivory transition-colors" data-i18n="nav_scent">Parfums &amp; Diffuseurs</a></li>
+              <li><a href="#personnalisation" class="hover:text-ivory transition-colors" data-i18n="nav_custom">Personnalisation</a></li>
+            </ul>
+          </div>
+          <div class="space-y-2.5">
+            <p class="font-semibold uppercase tracking-wider text-camel" data-i18n="footer_info">Maison TIFAWT</p>
+            <ul class="space-y-2 text-sand/85">
+              <li><a href="#notre-histoire" class="hover:text-ivory transition-colors" data-i18n="nav_story">Notre Histoire</a></li>
+              <li><a href="#faqAccordion" class="hover:text-ivory transition-colors">Entretien &amp; FAQ</a></li>
+              <li><span>Livraison Maroc · 24–72h</span></li>
+              <li><span>Paiement à la livraison</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-camel" data-i18n="news_title">Newsletter &amp; Éditions limitées</p>
+          <p class="text-xs text-sand/80" data-i18n="news_sub">Recevez nos nouvelles collections saisonnières et invitations aux ateliers.</p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input id="newsletterEmail" type="email" required placeholder="Votre e-mail..." class="flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-xs text-ivory placeholder:text-sand/60 focus:outline-none focus:border-camel" />
+            <button type="submit" class="px-4 py-2.5 rounded-full bg-terracotta text-ivory text-xs font-semibold hover:bg-camel transition-colors" data-i18n="news_btn">S’inscrire</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sand/65">
+        <p>© 2026 TIFAWT — Artisanat marocain en gypse. Tous droits réservés.</p>
+        <p>Every gift has a story. · Made in Morocco</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Shopping Cart Drawer (Moroccan COD & WhatsApp Checkout) -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-espresso/50 backdrop-blur-xs">
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-sand bg-ivory">
+        <div>
+          <h3 class="font-editorial text-xl font-bold text-cocoa" data-i18n="cart_title">Votre Panier</h3>
+          <p class="text-xs text-earth" data-i18n="cart_sub">Paiement à la livraison partout au Maroc</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-full hover:bg-sand/50 text-cocoa" aria-label="Fermer le panier">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <!-- Subtotal & Checkout Form -->
+      <form id="orderForm" class="p-6 border-t border-sand bg-ivory space-y-3">
+        <div class="flex items-center justify-between text-sm pb-2 border-b border-sand/70">
+          <span class="text-earth" data-i18n="cart_total_lbl">Sous-total estimé</span>
+          <strong id="cartSubtotal" class="font-editorial text-lg text-espresso">0 MAD</strong>
+        </div>
+
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-terracotta pt-1" data-i18n="checkout_lbl">Livraison au Maroc (Cash on Delivery)</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="clientName" type="text" required placeholder="Nom complet" class="px-3.5 py-2.5 rounded-xl border border-sand bg-cream text-xs text-cocoa focus:outline-none focus:border-terracotta" />
+          <input id="clientCity" type="text" required placeholder="Ville (ex : Marrakech)" class="px-3.5 py-2.5 rounded-xl border border-sand bg-cream text-xs text-cocoa focus:outline-none focus:border-terracotta" />
+        </div>
+        <input id="clientPhone" type="tel" required placeholder="Téléphone / WhatsApp (ex : 06...)" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream text-xs text-cocoa focus:outline-none focus:border-terracotta" />
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-3 rounded-full bg-espresso text-ivory text-xs font-semibold hover:bg-terracotta transition-colors" data-i18n="checkout_confirm">
+            Confirmer la commande
+          </button>
+          <button id="whatsappOrderBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-sage text-ivory text-xs font-semibold hover:opacity-90 transition-opacity" title="Commander via WhatsApp">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/60 p-4">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-7 shadow-2xl border border-sand text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-sage/20 text-sage flex items-center justify-center">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-editorial text-2xl font-bold text-cocoa" data-i18n="modal_title">Commande enregistrée !</h3>
+      <p id="confirmSummaryText" class="text-sm text-earth leading-relaxed"></p>
+      <div class="bg-cream rounded-2xl p-3.5 text-left text-xs text-cocoa border border-sand max-h-40 overflow-y-auto whitespace-pre-line" id="confirmOrderPreview"></div>
+      <div class="flex gap-3 pt-2">
+        <button id="copyConfirmBtn" type="button" class="flex-1 py-2.5 rounded-full bg-terracotta text-ivory text-xs font-semibold hover:bg-espresso transition-colors" data-i18n="modal_copy">
+          Copier le récapitulatif
+        </button>
+        <button id="closeConfirmBtn" type="button" class="px-5 py-2.5 rounded-full border border-sand text-cocoa text-xs font-semibold hover:bg-sand/40 transition-colors" data-i18n="modal_close">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-full bg-espresso text-ivory text-xs font-medium shadow-xl items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-camel"></i>
+    <span id="toastText">Ajouté au panier</span>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'vase-deco',
+        category: 'vases',
+        badge: 'Vases décoratifs',
+        title: 'Vase sculptural en gypse',
+        desc: 'Des lignes organiques inspirées du travertin marocain, façonnées et poncées à la main.',
+        tag: 'Fait main · Vernis protecteur',
+        price: 220,
+        image: 'assets/img_3.jpeg'
+      },
+      {
+        id: 'plateau-bougie',
+        category: 'plateaux',
+        badge: 'Plateaux & bougies',
+        title: 'Plateau & porte-bougie artisanal',
+        desc: 'Support minéral chaleureux conçu pour vos bougies, bijoux ou rituels de table.',
+        tag: 'Gypse naturel · Finition mate',
+        price: 190,
+        image: 'assets/img_7.jpeg'
+      },
+      {
+        id: 'coffret-perso',
+        category: 'perso',
+        badge: 'Objet personnalisé',
+        title: 'Coffret cadeau personnalisé',
+        desc: 'Pièce gravée (prénom, motif), ruban satiné et carte souvenir avec QR code vidéo/texte.',
+        tag: 'Every gift has a story.',
+        price: 290,
+        image: 'assets/img_8.jpeg'
+      },
+      {
+        id: 'kit-diy',
+        category: 'diy',
+        badge: 'Kit DIY',
+        title: 'Kit DIY personnalisé TIFAWT',
+        desc: 'Pièce en gypse personnalisée, 3 peintures acryliques, pinceau et tutoriel vidéo via QR code.',
+        tag: 'Expérience créative · Coffret inclus',
+        price: 240,
+        image: 'assets/img_2.jpeg'
+      },
+      {
+        id: 'diffuseur-maison',
+        category: 'parfum',
+        badge: 'Diffuseur · Maison',
+        title: 'Diffuseur en gypse — Maison',
+        desc: 'Support poreux qui absorbe l’huile parfumée et diffuse sans flamme ni électricité.',
+        tag: 'Réutilisable · Salon & bureau',
+        price: 150,
+        image: 'assets/img_4.jpeg'
+      },
+      {
+        id: 'spray-duo',
+        category: 'parfum',
+        badge: 'Spray & Diffuseur',
+        title: 'Spray d’ambiance & Diffuseur',
+        desc: 'Diffusion immédiate grâce au spray ambré, prolongée par le diffuseur en gypse.',
+        tag: 'Duo olfactif · Sans flamme',
+        price: 250,
+        image: 'assets/img_5.jpeg'
+      }
+    ];
+
+    const FORMATS = {
+      maison: {
+        id: 'fmt-maison',
+        title: 'Format Maison',
+        desc: 'Salon, chambre, bureau — objet sculptural posé sur table ou étagère.',
+        price: 150,
+        image: 'assets/img_4.jpeg'
+      },
+      voiture: {
+        id: 'fmt-voiture',
+        title: 'Format Voiture',
+        desc: 'Habitacle du véhicule — pendentif en gypse avec cordon naturel tressé.',
+        price: 110,
+        image: 'assets/img_10.jpeg'
+      },
+      armoire: {
+        id: 'fmt-armoire',
+        title: 'Format Armoire',
+        desc: 'Placards et espaces de rangement — tablette parfumée avec ruban satiné.',
+        price: 95,
+        image: 'assets/img_11.jpeg'
+      }
+    };
+
+    const TRANSLATIONS = {
+      fr: {
+        top_banner: 'Livraison partout au Maroc · Paiement à la livraison (Cash on Delivery) · Coffret cadeau avec carte QR offert dès 350 MAD',
+        nav_shop: 'Boutique',
+        nav_diy: 'Kit DIY',
+        nav_scent: 'Parfums & Diffuseurs',
+        nav_custom: 'Personnalisation',
+        nav_story: 'Notre Histoire',
+        nav_contact: 'Contact',
+        nav_bag: 'Panier',
+        hero_kicker: 'Artisanat marocain en gypse · Fait main',
+        hero_title: 'L’artisanat marocain, à personnaliser et à offrir.',
+        hero_desc: 'Des pièces décoratives en gypse fabriquées à la main, des kits DIY créatifs et des diffuseurs parfumés sans flamme ni électricité.',
+        hero_cta1: 'Découvrir la boutique',
+        hero_cta2: 'Personnaliser mon cadeau',
+        hero_card_sub: 'Coffret soigné, ruban satiné et carte souvenir avec QR code.',
+        p1: 'Artisanat marocain',
+        p2: 'Sur-mesure & QR',
+        p3: 'Kit DIY créatif',
+        p4: 'Sans flamme',
+        coll_kicker: 'Nos collections',
+        coll_title: 'Cinq univers façonnés à la main',
+        coll_sub: 'Explorez nos créations en gypse naturel : pièces sculpturales, cadeaux gravés, kits créatifs et parfums d’intérieur.',
+        cat_vases: 'Vases décoratifs',
+        cat_vases_sub: 'Lignes organiques & travertin',
+        cat_trays: 'Plateaux & porte-bougies',
+        cat_trays_sub: 'Chaleur & arts de la table',
+        cat_custom: 'Objets personnalisés',
+        cat_custom_sub: 'Prénom, motif & carte QR',
+        cat_diy: 'Kit DIY',
+        cat_diy_sub: '3 peintures, pinceau & tuto QR',
+        cat_scent: 'Diffuseurs & Sprays',
+        cat_scent_sub: 'Sans flamme · Maison & auto',
+        shop_kicker: 'La Boutique',
+        shop_title: 'Pièces disponibles à la commande',
+        filter_all: 'Tout voir',
+        filter_vases: 'Vases',
+        filter_trays: 'Plateaux & Bougies',
+        filter_custom: 'Personnalisés',
+        filter_diy: 'Kit DIY',
+        filter_scent: 'Diffuseurs & Sprays',
+        custom_kicker: 'Atelier sur mesure',
+        custom_title: 'Personnalisez votre création',
+        custom_sub: 'Composez un objet unique en gypse en 4 étapes : type de pièce, inscription, palette & motif botanique, et souvenir vidéo/texte via QR code.',
+        preview_label: 'Aperçu en direct',
+        qr_card_tag: 'Carte Souvenir QR Code',
+        lbl_finish: 'Finition',
+        lbl_motif: 'Motif',
+        step1: '1. Choisissez le type de produit',
+        step2: '2. Prénom ou inscription calligraphiée',
+        step3_color: '3a. Palette de couleur',
+        step3_motif: '3b. Motif botanique',
+        step4: '4. Carte souvenir QR Code (vidéo ou message) · +20 MAD',
+        custom_box_note: 'Livré dans son coffret ruban satiné avec vernis protecteur.',
+        custom_add_btn: 'Ajouter ma création au panier',
+        scent_kicker: 'L’expérience olfactive',
+        scent_title: 'Sans électricité ni flamme, réutilisable.',
+        scent_sub: 'Le gypse poreux absorbe naturellement votre huile parfumée et la libère en douceur pendant des semaines.',
+        ritual1_t: 'Verser',
+        ritual1_d: 'Déposez quelques gouttes d’huile parfumée sur la surface en gypse.',
+        ritual2_t: 'Absorber',
+        ritual2_d: 'Le gypse poreux capte et retient la fragrance au cœur de la matière.',
+        ritual3_t: 'Diffuser',
+        ritual3_d: 'Une diffusion progressive, douce et réutilisable à l’infini.',
+        fmt_home_tab: 'Maison',
+        fmt_car_tab: 'Voiture',
+        fmt_closet_tab: 'Armoire',
+        fmt_badge: 'Diffuseur en gypse',
+        btn_add_short: 'Ajouter',
+        spray_badge: 'Diffusion immédiate',
+        spray_tag: 'Duo complémentaire',
+        spray_title: 'Spray d’ambiance artisanal',
+        spray_desc: 'Pour une diffusion immédiate en un geste, à associer à votre diffuseur en gypse pour prolonger le sillage dans toute la pièce.',
+        spray_btn: 'Ajouter le spray au panier',
+        craft_kicker: 'Savoir-faire & Qualité',
+        craft_title: 'Chaque pièce naît dans notre atelier marocain',
+        craft_sub: 'Un processus rigoureux en 5 étapes pour garantir une texture minérale douce, des lignes nettes et une durabilité exemplaire.',
+        c1_t: 'Moulage', c1_d: 'Préparation du gypse et coulage manuel.',
+        c2_t: 'Séchage', c2_d: 'Repos naturel à l’air libre.',
+        c3_t: 'Ponçage', c3_d: 'Lissage délicat des arêtes.',
+        c4_t: 'Peinture', c4_d: 'Pigments appliqués à la main.',
+        c5_t: 'Vernis & QC', c5_d: 'Vernis protecteur & contrôle qualité.',
+        box_kicker: 'L’Art du Coffret',
+        box_title: 'Un écrin pensé pour l’émotion du déballage',
+        box_sub: 'Parce qu’un cadeau commence dès le premier regard, chaque création TIFAWT est préparée avec le plus grand soin :',
+        box_f1_t: 'Ruban satiné & papier de soie', box_f1_d: 'Présentation raffinée prête à offrir sans emballage supplémentaire.',
+        box_f2_t: 'Protection anti-choc', box_f2_d: 'Calage sur mesure pour une livraison sereine partout au Maroc.',
+        box_f3_t: 'Carte personnalisée', box_f3_d: 'Votre mot doux imprimé sur papier texturé crème.',
+        box_f4_t: 'Expérience souvenir QR', box_f4_d: 'Scannez pour revivre un message vocal, photo ou vidéo.',
+        rev_kicker: 'Avis clients',
+        rev_title: 'Ils ont offert une histoire TIFAWT',
+        ig_title: 'Moments DIY, coffrets & intérieurs',
+        ig_follow: 'Suivre @tifawt sur Instagram',
+        faq_kicker: 'Conseils & Livraison',
+        faq_title: 'Entretien du gypse & FAQ',
+        faq_sub: 'Tout savoir pour préserver vos pièces artisanales, bougies et huiles parfumées.',
+        cart_title: 'Votre Panier',
+        cart_sub: 'Paiement à la livraison partout au Maroc',
+        cart_total_lbl: 'Sous-total estimé',
+        checkout_lbl: 'Livraison au Maroc (Cash on Delivery)',
+        checkout_confirm: 'Confirmer la commande',
+        modal_title: 'Commande enregistrée !',
+        modal_copy: 'Copier le récapitulatif',
+        modal_close: 'Fermer'
+      },
+      en: {
+        top_banner: 'Delivery across Morocco · Cash on Delivery available · Free QR gift box on orders over 350 MAD',
+        nav_shop: 'Shop',
+        nav_diy: 'DIY Kit',
+        nav_scent: 'Scents & Diffusers',
+        nav_custom: 'Personalize',
+        nav_story: 'Our Story',
+        nav_contact: 'Contact',
+        nav_bag: 'Bag',
+        hero_kicker: 'Moroccan Handmade Gypsum Craft',
+        hero_title: 'Moroccan craftsmanship, personalized and ready to gift.',
+        hero_desc: 'Handcrafted gypsum décor pieces, creative DIY kits with video tutorials, and flameless, electricity-free scent diffusers.',
+        hero_cta1: 'Explore the shop',
+        hero_cta2: 'Personalize my gift',
+        hero_card_sub: 'Signature gift box, satin ribbon and QR memory card.',
+        p1: 'Moroccan craft',
+        p2: 'Custom & QR card',
+        p3: 'Creative DIY kit',
+        p4: 'Flameless scent',
+        coll_kicker: 'Our Collections',
+        coll_title: 'Five handcrafted universes',
+        coll_sub: 'Explore our natural gypsum creations: sculptural vases, engraved gifts, DIY kits, and home fragrances.',
+        cat_vases: 'Decorative Vases',
+        cat_vases_sub: 'Organic & travertine lines',
+        cat_trays: 'Trays & Candle Holders',
+        cat_trays_sub: 'Warmth & table styling',
+        cat_custom: 'Personalized Objects',
+        cat_custom_sub: 'Name, motif & QR card',
+        cat_diy: 'DIY Kit',
+        cat_diy_sub: '3 paints, brush & QR video',
+        cat_scent: 'Diffusers & Sprays',
+        cat_scent_sub: 'Flameless · Home & car',
+        shop_kicker: 'The Boutique',
+        shop_title: 'Ready-to-order creations',
+        filter_all: 'All',
+        filter_vases: 'Vases',
+        filter_trays: 'Trays & Candles',
+        filter_custom: 'Personalized',
+        filter_diy: 'DIY Kit',
+        filter_scent: 'Diffusers & Sprays',
+        custom_kicker: 'Bespoke Studio',
+        custom_title: 'Personalize your creation',
+        custom_sub: 'Design a one-of-a-kind gypsum piece in 4 steps: product type, inscription, palette & botanical motif, and QR code memory card.',
+        preview_label: 'Live Preview',
+        qr_card_tag: 'QR Memory Card',
+        lbl_finish: 'Finish',
+        lbl_motif: 'Motif',
+        step1: '1. Choose your product type',
+        step2: '2. Name or custom inscription',
+        step3_color: '3a. Color palette',
+        step3_motif: '3b. Botanical motif',
+        step4: '4. QR Code memory card (video or text) · +20 MAD',
+        custom_box_note: 'Delivered in our satin-ribbon gift box with protective varnish.',
+        custom_add_btn: 'Add custom piece to bag',
+        scent_kicker: 'The Olfactory Experience',
+        scent_title: 'No electricity, no flame, reusable.',
+        scent_sub: 'Porous gypsum naturally absorbs your fragrance oil and releases it gently for weeks.',
+        ritual1_t: 'Pour', ritual1_d: 'Add a few drops of fragrance oil onto the gypsum surface.',
+        ritual2_t: 'Absorb', ritual2_d: 'The porous mineral locks the scent deep inside.',
+        ritual3_t: 'Diffuse', ritual3_d: 'Gentle, continuous diffusion, endlessly reusable.',
+        fmt_home_tab: 'Home', fmt_car_tab: 'Car', fmt_closet_tab: 'Wardrobe',
+        fmt_badge: 'Gypsum Diffuser',
+        btn_add_short: 'Add',
+        spray_badge: 'Instant diffusion',
+        spray_tag: 'Perfect pairing',
+        spray_title: 'Artisanal Room Spray',
+        spray_desc: 'Instant fragrance in a single mist, paired with your gypsum diffuser for a lasting trail.',
+        spray_btn: 'Add room spray to bag',
+        craft_kicker: 'Craftsmanship & Quality',
+        craft_title: 'Born in our Moroccan workshop',
+        craft_sub: 'A 5-step artisanal process ensuring a soft mineral finish, crisp lines, and lasting quality.',
+        c1_t: 'Molding', c1_d: 'Hand-poured gypsum.',
+        c2_t: 'Drying', c2_d: 'Natural air curing.',
+        c3_t: 'Sanding', c3_d: 'Silky smooth edges.',
+        c4_t: 'Painting', c4_d: 'Hand-painted pigments.',
+        c5_t: 'Varnish & QC', c5_d: 'Protective seal & check.',
+        box_kicker: 'The Art of Gifting',
+        box_title: 'Designed for an unforgettable unboxing',
+        box_sub: 'Because a gift begins at first sight, every TIFAWT order is prepared with care:',
+        box_f1_t: 'Satin ribbon & tissue', box_f1_d: 'Refined presentation ready to gift.',
+        box_f2_t: 'Protective packaging', box_f2_d: 'Custom cushioning for safe delivery across Morocco.',
+        box_f3_t: 'Personalized card', box_f3_d: 'Your message printed on textured cream paper.',
+        box_f4_t: 'QR memory experience', box_f4_d: 'Scan to relive a voice note, photo, or video.',
+        rev_kicker: 'Customer Reviews',
+        rev_title: 'Stories shared with TIFAWT',
+        ig_title: 'DIY moments, gift boxes & interiors',
+        ig_follow: 'Follow @tifawt on Instagram',
+        faq_kicker: 'Care & Delivery',
+        faq_title: 'Gypsum Care & FAQ',
+        faq_sub: 'Everything you need to care for your gypsum pieces, candles, and fragrance oils.',
+        cart_title: 'Your Shopping Bag',
+        cart_sub: 'Cash on Delivery across Morocco',
+        cart_total_lbl: 'Estimated subtotal',
+        checkout_lbl: 'Delivery in Morocco (Cash on Delivery)',
+        checkout_confirm: 'Confirm order',
+        modal_title: 'Order recorded!',
+        modal_copy: 'Copy summary',
+        modal_close: 'Close'
+      },
+      ar: {
+        top_banner: 'توصيل لجميع مدن المغرب · الدفع عند الاستلام · علبة هدايا مع بطاقة QR مجانية ابتداءً من 350 درهم',
+        nav_shop: 'المتجر',
+        nav_diy: 'طقم DIY',
+        nav_scent: 'العطور والفواحات',
+        nav_custom: 'تخصيص الهدية',
+        nav_story: 'قصتنا',
+        nav_contact: 'تواصل معنا',
+        nav_bag: 'السلة',
+        hero_kicker: 'حرفية مغربية من الجبس · صناعة يدوية',
+        hero_title: 'الحرفية المغربية، لتخصيصها وتقديمها كهدية.',
+        hero_desc: 'قطع ديكور من الجبس مصنوعة يدوياً، أطقم DIY إبداعية مع فيديو تعليمي، وفواحات عطرية بدون لهب أو كهرباء.',
+        hero_cta1: 'اكتشف المتجر',
+        hero_cta2: 'خصّص هديتك',
+        hero_card_sub: 'علبة أنيقة بشريط ساتان وبطاقة ذكرى برمز QR.',
+        p1: 'حرفية مغربية',
+        p2: 'تصميم خاص وQR',
+        p3: 'تجربة DIY',
+        p4: 'بدون لهب',
+        coll_kicker: 'مجموعاتنا',
+        coll_title: 'خمسة عوالم مصنوعة يدوياً',
+        coll_sub: 'اكتشف إبداعاتنا من الجبس الطبيعي: مزهريات، صواني، هدايا مخصصة، أطقم إبداعية وعطور منزلية.',
+        cat_vases: 'مزهريات ديكور',
+        cat_vases_sub: 'خطوط عضوية طبيعية',
+        cat_trays: 'صواني وحوامل شموع',
+        cat_trays_sub: 'دفء وأناقة المنزل',
+        cat_custom: 'قطع مخصصة',
+        cat_custom_sub: 'اسم، زخرفة وبطاقة QR',
+        cat_diy: 'طقم DIY',
+        cat_diy_sub: '3 ألوان، فرشاة وفيديو QR',
+        cat_scent: 'فواحات ومعطرات الجو',
+        cat_scent_sub: 'بدون كهرباء · للمنزل والسيارة',
+        shop_kicker: 'المتجر',
+        shop_title: 'قطع جاهزة للطلب',
+        filter_all: 'الكل',
+        filter_vases: 'مزهريات',
+        filter_trays: 'صواني وشموع',
+        filter_custom: 'قطع مخصصة',
+        filter_diy: 'طقم DIY',
+        filter_scent: 'فواحات ومعطرات',
+        custom_kicker: 'ورشة التخصيص',
+        custom_title: 'خصّص إبداعك',
+        custom_sub: 'صمّم قطعة جبس فريدة في 4 خطوات: نوع القطعة، الاسم أو العبارة، اللون والزخرفة، وبطاقة ذكرى برمز QR.',
+        preview_label: 'معاينة مباشرة',
+        qr_card_tag: 'بطاقة ذكرى QR',
+        lbl_finish: 'اللون',
+        lbl_motif: 'الزخرفة',
+        step1: '1. اختر نوع القطعة',
+        step2: '2. الاسم أو العبارة المكتوبة',
+        step3_color: '3أ. لوحة الألوان',
+        step3_motif: '3ب. الزخرفة النباتية',
+        step4: '4. بطاقة ذكرى QR (فيديو أو رسالة) · +20 درهم',
+        custom_box_note: 'يصل في علبة هدايا بشريط ساتان وطلاء واقٍ.',
+        custom_add_btn: 'أضف القطعة إلى السلة',
+        scent_kicker: 'التجربة العطرية',
+        scent_title: 'بدون كهرباء ولا لهب، قابلة لإعادة الاستخدام.',
+        scent_sub: 'يمتص الجبس المسامي الزيت العطري بشكل طبيعي وينشره بلطف لأسابيع.',
+        ritual1_t: 'اسكب', ritual1_d: 'ضع بضع قطرات من الزيت العطري على سطح الجبس.',
+        ritual2_t: 'امتصاص', ritual2_d: 'يمتص الجبس المسامي العطر ويحتفظ به.',
+        ritual3_t: 'انتشار', ritual3_d: 'انتشار عطري هادئ ومستمر وقابل للتجديد.',
+        fmt_home_tab: 'المنزل', fmt_car_tab: 'السيارة', fmt_closet_tab: 'الخزانة',
+        fmt_badge: 'فواحة جبس',
+        btn_add_short: 'أضف',
+        spray_badge: 'انتشار فوري',
+        spray_tag: 'ثنائي مثالي',
+        spray_title: 'معطر جو حرفي',
+        spray_desc: 'لانتشار فوري بضغطة واحدة، يُنسق مع فواحة الجبس لإطالة ثبات العطر.',
+        spray_btn: 'أضف معطر الجو للسلة',
+        craft_kicker: 'الحرفية والجودة',
+        craft_title: 'كل قطعة تولد في ورشتنا المغربية',
+        craft_sub: 'عملية دقيقة من 5 مراحل لضمان ملمس ناعم وجودة تدوم طويلاً.',
+        c1_t: 'الصب', c1_d: 'تحضير الجبس وصبه يدوياً.',
+        c2_t: 'التجفيف', c2_d: 'تجفيف طبيعي في الهواء.',
+        c3_t: 'الصقل', c3_d: 'تنعيم الحواف بدقة.',
+        c4_t: 'الطلاء', c4_d: 'تلوين يدوي متقن.',
+        c5_t: 'الورنيش والجودة', c5_d: 'طبقة حماية وفحص نهائي.',
+        box_kicker: 'فن التغليف',
+        box_title: 'علبة مصممة للحظة فتح لا تُنسى',
+        box_sub: 'لأن الهدية تبدأ من النظرة الأولى، نجهز كل طلب بعناية فائقة:',
+        box_f1_t: 'شريط ساتان وورق حريري', box_f1_d: 'تقديم راقٍ جاهز للإهداء مباشرة.',
+        box_f2_t: 'حماية ضد الصدمات', box_f2_d: 'تغليف آمن للتوصيل لجميع مدن المغرب.',
+        box_f3_t: 'بطاقة مخصصة', box_f3_d: 'رسالتك مطبوعة على ورق كريمي فاخر.',
+        box_f4_t: 'تجربة ذكرى QR', box_f4_d: 'امسح الرمز لمشاهدة رسالة أو فيديو.',
+        rev_kicker: 'آراء العملاء',
+        rev_title: 'قصص شاركوها مع TIFAWT',
+        ig_title: 'لحظات DIY، علب الهدايا والديكور',
+        ig_follow: 'تابع @tifawt على إنستغرام',
+        faq_kicker: 'العناية والتوصيل',
+        faq_title: 'العناية بالجبس والأسئلة الشائعة',
+        faq_sub: 'كل ما تحتاج معرفته للحفاظ على قطعك الحرفية والشموع والزيوت العطرية.',
+        cart_title: 'سلة التسوق',
+        cart_sub: 'الدفع عند الاستلام في جميع مدن المغرب',
+        cart_total_lbl: 'المجموع التقديري',
+        checkout_lbl: 'التوصيل بالمغرب (الدفع عند الاستلام)',
+        checkout_confirm: 'تأكيد الطلب',
+        modal_title: 'تم تسجيل طلبك!',
+        modal_copy: 'نسخ ملخص الطلب',
+        modal_close: 'إغلاق'
+      }
+    };
+
+    let currentLang = 'fr';
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let cart = [];
+    let activeFormatKey = 'maison';
+
+    const customState = {
+      piece: 'Vase décoratif',
+      basePrice: 220,
+      name: 'Salma',
+      colorHex: '#E5D2BC',
+      colorName: 'Sable Doux',
+      textColor: '#4A2C22',
+      motif: 'Rameau botanique',
+      qrEnabled: true,
+      qrMessage: 'You make life more beautiful'
+    };
+
+    const productGrid = document.getElementById('productGrid');
+    const emptySearchMsg = document.getElementById('emptySearchMsg');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartSubtotalEl = document.getElementById('cartSubtotal');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchQuery = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '';
+        emptySearchMsg.classList.remove('hidden');
+        return;
+      }
+      emptySearchMsg.classList.add('hidden');
+
+      productGrid.innerHTML = filtered.map(p => `
+        <article class="bg-ivory rounded-3xl border border-sand overflow-hidden flex flex-col card-lift">
+          <div class="relative h-64 overflow-hidden bg-sand/30">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/95 text-cocoa text-[11px] font-semibold border border-sand">
+              ${p.badge}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-editorial text-xl font-bold text-cocoa">${p.title}</h3>
+                <span class="font-editorial text-base font-bold text-terracotta shrink-0">${p.price} MAD</span>
+              </div>
+              <p class="text-sm text-earth mt-2 leading-relaxed">${p.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-sand/60 flex items-center justify-between gap-3">
+              <span class="text-[11px] font-medium text-sage">${p.tag}</span>
+              <button type="button" onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-full bg-espresso text-ivory text-xs font-semibold hover:bg-terracotta transition-colors">
+                + Ajouter au panier
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === cat;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('bg-espresso', isActive);
+        btn.classList.toggle('text-ivory', isActive);
+        btn.classList.toggle('bg-cream', !isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-sand', !isActive);
+        btn.classList.toggle('text-cocoa', !isActive);
+      });
+      renderProducts();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => setCategoryFilter(btn.dataset.filter));
+    });
+
+    document.querySelectorAll('.cat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        setCategoryFilter(card.dataset.catCard);
+        document.getElementById('boutique').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('[data-filter-jump]').forEach(link => {
+      link.addEventListener('click', () => {
+        setCategoryFilter(link.dataset.filterJump);
+      });
+    });
+
+    // Search Toggle
+    const searchToggleBtn = document.getElementById('searchToggleBtn');
+    const searchBarPanel = document.getElementById('searchBarPanel');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchToggleBtn.addEventListener('click', () => {
+      searchBarPanel.classList.toggle('hidden');
+      if (!searchBarPanel.classList.contains('hidden')) searchInput.focus();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProducts();
+    });
+
+    // Cart Logic
+    function addToCart(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const existing = cart.find(c => c.key === p.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key: p.id, title: p.title, detail: p.badge, price: p.price, qty: 1 });
+      }
+      renderCart();
+      showToast(`« ${p.title} » ajouté au panier`);
+    }
+
+    function addDirectItem(key, title, detail, price) {
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, title, detail, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`« ${title} » ajouté au panier`);
+    }
+
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+      cartCountBadge.textContent = totalCount;
+      cartSubtotalEl.textContent = `${subtotal} MAD`;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-full bg-sand/50 flex items-center justify-center text-earth">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-medium text-cocoa">Votre panier est vide</p>
+            <p class="text-xs text-earth">Ajoutez des pièces artisanales ou personnalisez votre cadeau TIFAWT.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map((item, i) => `
+        <div class="rounded-2xl bg-ivory border border-sand p-4 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h4 class="font-editorial font-bold text-sm text-cocoa">${item.title}</h4>
+            <p class="text-xs text-earth mt-0.5 break-words">${item.detail}</p>
+            <p class="text-xs font-semibold text-terracotta mt-1">${item.price * item.qty} MAD</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="updateQty(${i}, -1)" class="w-7 h-7 rounded-full border border-sand text-cocoa text-xs font-bold hover:bg-sand/40">-</button>
+            <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="updateQty(${i}, 1)" class="w-7 h-7 rounded-full border border-sand text-cocoa text-xs font-bold hover:bg-sand/40">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Customizer Live Preview
+    function updatePreview() {
+      const pieceEl = document.getElementById('previewPiece');
+      const badgeEl = document.getElementById('previewBadge');
+      const insEl = document.getElementById('previewInscription');
+      const motifTag = document.getElementById('previewMotifTag');
+      const qrCard = document.getElementById('previewQrCard');
+      const qrText = document.getElementById('previewQrText');
+      const priceEl = document.getElementById('customLivePrice');
+
+      badgeEl.textContent = customState.piece;
+      pieceEl.style.backgroundColor = customState.colorHex;
+      insEl.textContent = customState.name.trim() || 'TIFAWT';
+      insEl.style.color = customState.textColor;
+      motifTag.textContent = customState.motif;
+      motifTag.style.color = customState.textColor === '#FFFDF8' ? '#F8F3EB' : '#A65F48';
+
+      document.getElementById('summaryColor').textContent = customState.colorName;
+      document.getElementById('summaryMotif').textContent = customState.motif;
+
+      const total = customState.basePrice + (customState.qrEnabled ? 20 : 0);
+      priceEl.textContent = total;
+
+      if (customState.qrEnabled) {
+        qrCard.classList.remove('hidden');
+        qrText.textContent = `« ${customState.qrMessage.trim() || 'Every gift has a story.'} »`;
+      } else {
+        qrCard.classList.add('hidden');
+      }
+    }
+
+    document.querySelectorAll('.piece-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.piece-btn').forEach(b => {
+          b.classList.remove('active', 'border-terracotta', 'bg-terracotta/10');
+          b.classList.add('border-sand', 'bg-cream');
+        });
+        btn.classList.add('active', 'border-terracotta', 'bg-terracotta/10');
+        btn.classList.remove('border-sand', 'bg-cream');
+        customState.piece = btn.dataset.piece;
+        customState.basePrice = Number(btn.dataset.price);
+        updatePreview();
+      });
+    });
+
+    document.getElementById('customNameInput').addEventListener('input', (e) => {
+      customState.name = e.target.value;
+      updatePreview();
+    });
+
+    document.getElementById('motifSelect').addEventListener('change', (e) => {
+      customState.motif = e.target.value;
+      updatePreview();
+    });
+
+    document.querySelectorAll('.swatch-ring').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.swatch-ring').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        customState.colorHex = sw.dataset.color;
+        customState.colorName = sw.dataset.name;
+        customState.textColor = sw.dataset.text;
+        updatePreview();
+      });
+    });
+
+    document.getElementById('qrToggle').addEventListener('change', (e) => {
+      customState.qrEnabled = e.target.checked;
+      updatePreview();
+    });
+
+    document.getElementById('qrMessageInput').addEventListener('input', (e) => {
+      customState.qrMessage = e.target.value;
+      updatePreview();
+    });
+
+    document.getElementById('addCustomToCartBtn').addEventListener('click', () => {
+      const qrPart = customState.qrEnabled ? ` · Carte QR: "${customState.qrMessage || 'Every gift has a story.'}"` : '';
+      const detail = `${customState.name || 'Sans prénom'} · ${customState.colorName} · ${customState.motif}${qrPart}`;
+      const price = customState.basePrice + (customState.qrEnabled ? 20 : 0);
+      addDirectItem(`custom-${Date.now()}`, `${customState.piece} (Sur mesure)`, detail, price);
+    });
+
+    // Olfactory Format Tabs
+    document.querySelectorAll('.format-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeFormatKey = tab.dataset.format;
+        document.querySelectorAll('.format-tab').forEach(t => {
+          const on = t.dataset.format === activeFormatKey;
+          t.classList.toggle('bg-sand', on);
+          t.classList.toggle('text-espresso', on);
+          t.classList.toggle('bg-white/10', !on);
+          t.classList.toggle('text-sand', !on);
+        });
+        const fmt = FORMATS[activeFormatKey];
+        document.getElementById('formatTitle').textContent = fmt.title;
+        document.getElementById('formatDesc').textContent = fmt.desc;
+        document.getElementById('formatPrice').textContent = fmt.price;
+        document.getElementById('formatImage').src = fmt.image;
+      });
+    });
+
+    document.getElementById('addFormatToCartBtn').addEventListener('click', () => {
+      const fmt = FORMATS[activeFormatKey];
+      addDirectItem(fmt.id, `Diffuseur en gypse — ${fmt.title}`, 'Sans flamme ni électricité · Réutilisable', fmt.price);
+    });
+
+    document.getElementById('addSprayBtn').addEventListener('click', () => {
+      addDirectItem('spray-artisanal', 'Spray d’ambiance artisanal', 'Diffusion immédiate · Flacon ambré', 130);
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        body.classList.toggle('hidden');
+        icon.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+
+    // Newsletter
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      showToast('Merci ! Vous êtes inscrit(e) aux éditions TIFAWT.');
+    });
+
+    // Cart Drawer & Moroccan Checkout
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      cartOverlay.classList.remove('hidden');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      cartOverlay.classList.add('hidden');
+    });
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) cartOverlay.classList.add('hidden');
+    });
+
+    function buildOrderText() {
+      const name = document.getElementById('clientName').value.trim() || 'Client TIFAWT';
+      const city = document.getElementById('clientCity').value.trim() || 'Maroc';
+      const phone = document.getElementById('clientPhone').value.trim() || 'Non renseigné';
+      const subtotal = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+      const lines = cart.map(item => `• ${item.qty}x ${item.title} (${item.detail}) — ${item.qty * item.price} MAD`).join('\n');
+      return `Commande TIFAWT (Paiement à la livraison)\nClient : ${name}\nVille : ${city}\nTéléphone : ${phone}\n\nArticles :\n${lines}\n\nTotal estimé : ${subtotal} MAD`;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Ajoutez d’abord une création à votre panier.');
+        return;
+      }
+      const summary = buildOrderText();
+      document.getElementById('confirmSummaryText').textContent = 'Merci ! Votre commande TIFAWT (Paiement à la livraison au Maroc) est prête. Notre atelier vous contactera très vite sur WhatsApp.';
+      document.getElementById('confirmOrderPreview').textContent = summary;
+      cartOverlay.classList.add('hidden');
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('whatsappOrderBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Ajoutez d’abord une création à votre panier.');
+        return;
+      }
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://wa.me/212600000000?text=${text}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copyConfirmBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('confirmOrderPreview').textContent);
+        showToast('Récapitulatif copié !');
+      } catch {
+        showToast('Copie manuelle disponible.');
+      }
+    });
+
+    document.getElementById('closeConfirmBtn').addEventListener('click', () => {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    // Mobile Menu
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Language Switcher (FR / EN / AR)
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('bg-espresso', active);
+        btn.classList.toggle('text-ivory', active);
+        btn.classList.toggle('text-earth', !active);
+      });
+
+      const dict = TRANSLATIONS[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Init
+    renderProducts();
+    renderCart();
+    updatePreview();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
