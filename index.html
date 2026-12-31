@@ -323,11 +323,30 @@
             <span id="previewBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-sand/70 text-cocoa">Vase décoratif</span>
           </div>
 
-          <div id="previewStage" class="relative rounded-2xl p-6 flex flex-col items-center justify-center min-h-[290px] border border-sand/80 transition-colors duration-300" style="background-color: #F8F3EB;">
-            <div id="previewPiece" class="w-48 h-56 rounded-[46%_46%_38%_38%/55%_55%_45%_45%] shadow-lg flex flex-col items-center justify-center p-5 text-center border border-black/5 transition-all duration-300" style="background-color: #E5D2BC;">
-              <img src="assets/img_1.png" alt="Marque TIFAWT" class="w-9 h-9 object-contain opacity-75 mb-2" />
+          <div id="previewStage" class="relative rounded-2xl p-6 flex flex-col items-center justify-center min-h-[310px] border border-sand/80 transition-colors duration-300 overflow-hidden" style="background-color: #F8F3EB;">
+            <!-- Subtle artisan cord/rim accent rendered dynamically -->
+            <div id="previewTopAccent" class="mb-[-6px] z-10 transition-all duration-300"></div>
+
+            <div id="previewPiece" class="relative w-44 h-56 rounded-[44%_44%_36%_36%/60%_60%_38%_38%] shadow-[0_18px_35px_-12px_rgba(64,41,31,0.22),inset_0_2px_6px_rgba(255,255,255,0.45)] flex flex-col items-center justify-center p-5 text-center border border-black/5 transition-all duration-300" style="background-color: #E5D2BC;">
+              <!-- Inner recessed tray lip (shown for Plateau & bougie) -->
+              <div id="previewInnerLip" class="hidden absolute inset-3 rounded-[999px] border border-black/10 pointer-events-none"></div>
+              <!-- Subtle candle accent (shown for Plateau & bougie) -->
+              <div id="previewCandle" class="hidden absolute right-6 top-1/2 -translate-y-1/2 w-8 h-12 rounded-t-md rounded-b-lg bg-ivory/90 border border-black/10 shadow-sm flex flex-col items-center">
+                <span class="w-1.5 h-2.5 -mt-2.5 rounded-full bg-camel shadow-[0_0_8px_#B88952]"></span>
+              </div>
+
+              <img id="previewLogo" src="assets/img_1.png" alt="Marque TIFAWT" class="w-8 h-8 object-contain opacity-80 mb-1.5 transition-all duration-300" />
+              <div id="previewMotifSvg" class="mb-1 opacity-80 transition-all duration-300"></div>
               <p id="previewInscription" class="font-editorial italic text-2xl text-cocoa break-words max-w-full leading-tight">Salma</p>
-              <span id="previewMotifTag" class="mt-2 text-[10px] uppercase tracking-widest text-terracotta">Rameau botanique</span>
+              <span id="previewMotifTag" class="mt-1.5 text-[10px] uppercase tracking-widest text-terracotta">Rameau botanique</span>
+            </div>
+
+            <!-- DIY Paint Palette Pill (shown for Kit DIY créatif) -->
+            <div id="previewDiyDots" class="hidden mt-3 items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/95 border border-sand text-[11px] text-earth shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+              <span class="w-3 h-3 rounded-full bg-sage"></span>
+              <span class="w-3 h-3 rounded-full bg-camel"></span>
+              <span class="ml-1 font-medium text-cocoa">3 peintures + pinceau</span>
             </div>
 
             <!-- QR Card Preview -->
@@ -385,12 +404,15 @@
 
             <div>
               <label for="motifSelect" class="block text-xs font-semibold uppercase tracking-wider text-terracotta mb-2" data-i18n="step3_motif">3b. Motif botanique</label>
-              <select id="motifSelect" class="w-full px-4 py-3 rounded-xl border border-sand bg-cream text-sm text-cocoa focus:outline-none focus:border-terracotta">
-                <option value="Rameau botanique">Rameau botanique</option>
-                <option value="Fleur de lotus">Fleur de lotus TIFAWT</option>
-                <option value="Arcades marocaines">Arcades marocaines</option>
-                <option value="Minimaliste sans motif">Minimaliste sans motif</option>
-              </select>
+              <div class="relative">
+                <select id="motifSelect" class="w-full appearance-none px-4 pr-10 py-3 rounded-xl border border-sand bg-cream text-sm text-cocoa focus:outline-none focus:border-terracotta cursor-pointer">
+                  <option value="Rameau botanique">Rameau botanique</option>
+                  <option value="Fleur de lotus">Fleur de lotus TIFAWT</option>
+                  <option value="Arcades marocaines">Arcades marocaines</option>
+                  <option value="Minimaliste sans motif">Minimaliste sans motif</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-earth absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
             </div>
           </div>
 
@@ -407,11 +429,11 @@
           </div>
 
           <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p class="text-xs text-earth">
+            <p class="text-xs text-earth flex-1 leading-relaxed">
               <i data-lucide="gift" class="w-3.5 h-3.5 inline mr-1 text-terracotta"></i>
               <span data-i18n="custom_box_note">Livré dans son coffret ruban satiné avec vernis protecteur.</span>
             </p>
-            <button id="addCustomToCartBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-ivory text-sm font-semibold hover:bg-terracotta transition-colors">
+            <button id="addCustomToCartBtn" type="button" class="w-full sm:w-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-espresso text-ivory text-sm font-semibold hover:bg-terracotta transition-colors shadow-sm">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span data-i18n="custom_add_btn">Ajouter ma création au panier</span>
             </button>
@@ -1502,22 +1524,66 @@
       `).join('');
     }
 
+    const MOTIF_SVGS = {
+      'Rameau botanique': '<svg width="32" height="18" viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 15C10 13 20 8 30 3"/><path d="M10 12C8 8 10 5 13 5C13 8 12 10 10 12Z"/><path d="M18 9C17 5 19 2 22 2C22 5 20 7 18 9Z"/><path d="M24 6C24 3 26 1 28 1C28 4 26 5 24 6Z"/></svg>',
+      'Fleur de lotus': '<svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3C16.5 7 16.5 12 14 16C11.5 12 11.5 7 14 3Z"/><path d="M14 16C18.5 14 21 10 20 6C17 7 15 11 14 16Z"/><path d="M14 16C9.5 14 7 10 8 6C11 7 13 11 14 16Z"/><path d="M6 17H22"/></svg>',
+      'Arcades marocaines': '<svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5 18V10C5 5.5 9 2.5 14 2.5C19 2.5 23 5.5 23 10V18"/><path d="M9 18V11C9 8 11.2 6 14 6C16.8 6 19 8 19 11V18"/></svg>',
+      'Minimaliste sans motif': '<svg width="28" height="6" viewBox="0 0 28 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><line x1="4" y1="3" x2="24" y2="3"/></svg>'
+    };
+
     // Customizer Live Preview
     function updatePreview() {
       const pieceEl = document.getElementById('previewPiece');
+      const topAccent = document.getElementById('previewTopAccent');
+      const innerLip = document.getElementById('previewInnerLip');
+      const candleEl = document.getElementById('previewCandle');
+      const diyDots = document.getElementById('previewDiyDots');
+      const logoEl = document.getElementById('previewLogo');
       const badgeEl = document.getElementById('previewBadge');
       const insEl = document.getElementById('previewInscription');
+      const motifSvgEl = document.getElementById('previewMotifSvg');
       const motifTag = document.getElementById('previewMotifTag');
       const qrCard = document.getElementById('previewQrCard');
       const qrText = document.getElementById('previewQrText');
       const priceEl = document.getElementById('customLivePrice');
 
+      const baseShape = 'relative shadow-[0_18px_35px_-12px_rgba(64,41,31,0.22),inset_0_2px_6px_rgba(255,255,255,0.45)] flex flex-col items-center justify-center p-5 text-center border border-black/5 transition-all duration-300';
+      innerLip.classList.add('hidden');
+      candleEl.classList.add('hidden');
+      diyDots.classList.add('hidden');
+      diyDots.classList.remove('flex');
+      topAccent.innerHTML = '';
+
+      if (customState.piece === 'Plateau & bougie') {
+        pieceEl.className = `${baseShape} w-72 h-40 rounded-[999px] pr-14`;
+        innerLip.classList.remove('hidden');
+        candleEl.classList.remove('hidden');
+      } else if (customState.piece === 'Kit DIY créatif') {
+        pieceEl.className = `${baseShape} w-48 h-52 rounded-t-[999px] rounded-b-2xl`;
+        diyDots.classList.remove('hidden');
+        diyDots.classList.add('flex');
+      } else if (customState.piece === 'Diffuseur en gypse') {
+        pieceEl.className = `${baseShape} w-48 h-48 rounded-full`;
+        topAccent.innerHTML = '<div class="w-6 h-5 rounded-t-full border-2 border-b-0 border-camel"></div>';
+      } else {
+        pieceEl.className = `${baseShape} w-44 h-56 rounded-[44%_44%_36%_36%/60%_60%_38%_38%]`;
+        topAccent.innerHTML = '<div class="w-20 h-3 rounded-full border border-black/10 shadow-xs" style="background-color:' + customState.colorHex + '"></div>';
+      }
+
       badgeEl.textContent = customState.piece;
       pieceEl.style.backgroundColor = customState.colorHex;
       insEl.textContent = customState.name.trim() || 'TIFAWT';
       insEl.style.color = customState.textColor;
+
+      const isLightText = customState.textColor === '#FFFDF8';
+      logoEl.classList.toggle('brightness-0', isLightText);
+      logoEl.classList.toggle('invert', isLightText);
+
+      const accentColor = isLightText ? '#F8F3EB' : '#A65F48';
+      motifSvgEl.innerHTML = MOTIF_SVGS[customState.motif] || '';
+      motifSvgEl.style.color = accentColor;
       motifTag.textContent = customState.motif;
-      motifTag.style.color = customState.textColor === '#FFFDF8' ? '#F8F3EB' : '#A65F48';
+      motifTag.style.color = accentColor;
 
       document.getElementById('summaryColor').textContent = customState.colorName;
       document.getElementById('summaryMotif').textContent = customState.motif;
